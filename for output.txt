@@ -1,0 +1,22 @@
+ls /mnt/c/Users
+
+find /mnt/c/Users -maxdepth 5 -type d -name "ecommerce-hadoop*" 2>/dev/null
+
+cp -r /mnt/c/Users/cpigu/OneDrive/Desktop/ecommerce-hadoop ~/
+cd ~/ecommerce-hadoop
+ls
+
+bash run_hadoop.sh
+ 
+
+for dashboard:
+
+sudo apt install -y python3-pip python3-venv
+python3 -m venv ~/venv
+source ~/venv/bin/activate
+pip install pandas plotly streamlit
+cd ~/ecommerce-hadoop
+streamlit run dashboard/app.py --server.headless true
+
+result: 
+http://localhost:8501/
